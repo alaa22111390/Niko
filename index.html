@@ -1,1 +1,157 @@
-HTML
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKO AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #10131b;
+  color: #f5f5f7;
+  font-family: Arial, sans-serif;
+}
+.app {
+  max-width: 650px;
+  height: 100vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #303543;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #c49b57;
+  color: #151515;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+h1 { font-size: 22px; margin: 0; }
+.status { color: #aab0bd; font-size: 12px; margin-top: 5px; }
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+.message {
+  padding: 13px 16px;
+  border-radius: 17px;
+  margin: 12px 0;
+  max-width: 85%;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+.niko {
+  background: #242a38;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+.user {
+  background: #b58b4d;
+  color: #151515;
+  border-bottom-left-radius: 4px;
+  margin-right: auto;
+}
+.welcome {
+  text-align: center;
+  color: #c5c9d2;
+  line-height: 2;
+  margin-top: 55px;
+}
+form {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #303543;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #41495a;
+  border-radius: 14px;
+  background: #202633;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+button {
+  border: 0;
+  border-radius: 14px;
+  background: #c49b57;
+  color: #151515;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">N</div>
+    <div>
+      <h1>NIKO</h1>
+      <div class="status">Personal AI Assistant</div>
+    </div>
+  </header>
+
+  <main id="chat">
+    <div class="welcome" id="welcome">
+      <h2>Welcome to NIKO</h2>
+      <p>یک گفت‌وگوی تازه شروع کن.</p>
+    </div>
+  </main>
+
+  <form id="form">
+    <input id="message" placeholder="پیامت رو بنویس..." autocomplete="off">
+    <button type="submit">ارسال</button>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById("form");
+const input = document.getElementById("message");
+const chat = document.getElementById("chat");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const value = input.value.trim();
+  if (!value) return;
+
+  document.getElementById("welcome")?.remove();
+
+  addMessage(value, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "پیامت رو دریافت کردم! هنوز موتور هوش مصنوعی NIKO به من متصل نشده. این مرحله رو در قدم بعدی انجام می‌دیم.",
+      "niko"
+    );
+  }, 500);
+});
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
